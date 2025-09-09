@@ -14860,10 +14860,10 @@ var Plotly = (() => {
     }
   });
 
-  // stylePlugin:/home/cam/Development/plotly/plotly.js/node_modules/maplibre-gl/dist/maplibre-gl.css
+  // stylePlugin:/Users/stan/workspace/plotly.js/node_modules/maplibre-gl/dist/maplibre-gl.css
   var maplibre_gl_exports = {};
   var init_maplibre_gl2 = __esm({
-    "stylePlugin:/home/cam/Development/plotly/plotly.js/node_modules/maplibre-gl/dist/maplibre-gl.css"() {
+    "stylePlugin:/Users/stan/workspace/plotly.js/node_modules/maplibre-gl/dist/maplibre-gl.css"() {
       init_maplibre_gl();
     }
   });
@@ -27361,10 +27361,10 @@ var Plotly = (() => {
           ax.cleanPos = ensureNumber;
         } else if (ax.type === "date") {
           ax.d2r = ax.r2d = Lib.identity;
-          ax.d2c = ax.r2c = ax.d2l = ax.r2l = dt2ms;
+          ax.d2c = ax.r2c = ax.d2l = ax.r2l = (v, _, calendar, opts) => dt2ms(v, _, calendar, __spreadProps(__spreadValues({}, opts), { msUTC: true }));
           ax.c2d = ax.c2r = ax.l2d = ax.l2r = ms2dt;
           ax.d2p = ax.r2p = function(v, _, calendar) {
-            return ax.l2p(dt2ms(v, 0, calendar));
+            return ax.l2p(dt2ms(v, 0, calendar, { msUTC: true }));
           };
           ax.p2d = ax.p2r = function(px, r, calendar) {
             return ms2dt(p2l(px), r, calendar);
